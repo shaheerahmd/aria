@@ -1,0 +1,734 @@
+/* ARIA — ledger/statement styling per the Frontend Specification.
+   Self-hosted fonts: no external requests, works offline, nothing leaks. */
+@import '@fontsource/source-serif-4/400.css';
+@import '@fontsource/source-serif-4/600.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+:root {
+  --ink: #1c1f1b;
+  --paper: #f7f6f1;
+  --green: #3a5a4a;
+  --green-soft: #e8ede9;
+  --rust: #a8432f;
+  --rule: #c9c9c4;
+
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', 'SF Mono', monospace;
+
+  /* 8px base unit — every spacing value is a multiple */
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s6: 48px;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- layout: single column, never sprawls ---------- */
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--s6) var(--s3) 96px;
+}
+
+section {
+  margin-top: var(--s4);
+}
+
+/* ---------- typography ---------- */
+
+h1 {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--s1);
+}
+
+h2 {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 var(--s2);
+  padding-bottom: var(--s1);
+  border-bottom: 1px solid var(--rule);
+}
+
+.tagline {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: #6b6f68;
+  margin: 0 0 var(--s4);
+}
+
+/* Every number, date and category in the app. The signature element:
+   data behaves differently from words, everywhere, no exceptions. */
+.data {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* ---------- forms ---------- */
+
+.field {
+  display: flex;
+  gap: var(--s1);
+  align-items: stretch;
+}
+
+input[type='text'] {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--sans);
+  font-size: 15px;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--rule);
+  border-radius: 6px;
+  padding: 12px;
+}
+
+input[type='text']::placeholder {
+  font-style: italic;
+  color: var(--rule);
+}
+
+/* Colour change only on focus — no glow, no shadow */
+input[type='text']:focus {
+  outline: none;
+  border-color: var(--green);
+}
+
+input[type='text']:disabled {
+  opacity: 0.5;
+}
+
+/* ---------- buttons ---------- */
+
+button {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 4px; /* never pill — document, not consumer app */
+  padding: 10px 16px;
+  border: 1.5px solid transparent;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: var(--paper);
+  border-color: var(--green);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #33503f; /* ~8% darker */
+  border-color: #33503f;
+}
+
+.btn-primary:active:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--paper);
+}
+
+.btn-secondary {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--green-soft);
+}
+
+/* Destructive reads as an ink stamp, not a red fill */
+.btn-danger {
+  border-color: var(--rust);
+  color: var(--rust);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #f5eae7;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Focus must be visible to the keyboard, not only on hover */
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.btn-icon {
+  padding: 10px 12px;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+/* ---------- status / feedback ---------- */
+
+.status {
+  font-size: 14px;
+  margin: var(--s2) 0 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+}
+
+.status-error {
+  color: var(--rust); /* annotation, not an alarm badge */
+}
+
+.status-muted {
+  color: #6b6f68;
+}
+
+/* ---------- loading ---------- */
+
+.spinner {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--rule);
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+  flex: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fade-in {
+  animation: fade 180ms ease-out;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s;
+  }
+  .fade-in {
+    animation: none;
+  }
+}
+
+/* ---------- cards: hairline border, never a shadow ---------- */
+
+.card {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: var(--s2);
+  background: var(--green-soft);
+}
+
+.card-plain {
+  background: #fff;
+}
+
+.insight-text {
+  margin: 0;
+  font-size: 16px;
+}
+
+/* Amounts stay mono even inside prose — the whole point of the signature */
+.insight-text .data {
+  font-size: 14px;
+}
+
+.source-line {
+  margin: var(--s2) 0 var(--s1);
+  padding-top: var(--s1);
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  color: #6b6f68;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Cached vs fresh: legible if you look, invisible if you don't */
+.cached-note {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--rule);
+}
+
+/* ---------- grounding chips ---------- */
+
+.chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+}
+
+.chip {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 3px 6px;
+  background: var(--paper);
+  color: #4a4e48;
+  white-space: nowrap;
+}
+
+.chip-id {
+  color: var(--green);
+}
+
+/* ---------- period tabs ---------- */
+
+.tabs {
+  display: flex;
+  gap: var(--s1);
+  margin-bottom: var(--s2);
+}
+
+.tab {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 6px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: none;
+  color: #4a4e48;
+}
+
+.tab:hover:not(:disabled) {
+  background: var(--green-soft);
+}
+
+.tab-active,
+.tab-active:disabled {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--paper);
+  opacity: 1;
+}
+
+/* ---------- transaction ledger ---------- */
+
+.ledger {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* No zebra striping — one hairline rule per row */
+.ledger th {
+  text-align: left;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b6f68;
+  padding: 0 0 var(--s1);
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger td {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+
+.ledger tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.col-merchant {
+  font-family: var(--sans);
+  font-size: 14px;
+}
+
+/* Amounts right-aligned, always */
+.col-amount,
+.th-amount {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.col-attempt,
+.th-attempt {
+  text-align: right;
+  width: 40px;
+}
+
+.currency {
+  color: #6b6f68;
+}
+
+.category-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 2px 6px;
+  color: #4a4e48;
+  white-space: nowrap;
+}
+
+/* A retry is worth noticing without shouting */
+.attempt-retry {
+  color: var(--rust);
+}
+
+.empty {
+  font-size: 14px;
+  color: #6b6f68;
+  font-style: italic;
+  margin: 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2);
+  margin-bottom: var(--s2);
+  padding-bottom: var(--s1);
+  border-bottom: 1px solid var(--rule);
+}
+
+.section-head h2 {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.count {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #6b6f68;
+}
+
+/* ---------- editable category pill ---------- */
+
+.cat-cell {
+  position: relative;
+}
+
+.cat-pill {
+  font-family: var(--mono);
+  font-size: 11px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 2px 6px;
+  background: var(--paper);
+  color: #4a4e48;
+  cursor: pointer;
+  /* Hairline colour key per category — set inline from the palette. */
+  border-left-width: 3px;
+}
+
+.cat-pill:hover {
+  background: var(--green-soft);
+}
+
+/* Uncategorised: dashed placeholder rather than an empty cell */
+.cat-pill-empty {
+  border: 1px dashed var(--rust);
+  border-left-width: 3px;
+  color: var(--rust);
+  background: none;
+}
+
+.cat-menu {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 150px;
+  max-height: 240px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  padding: 4px;
+  list-style: none;
+  margin: 0;
+}
+
+.cat-menu li {
+  margin: 0;
+}
+
+.cat-option {
+  display: flex;
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  border: none;
+  text-align: left;
+  border-left: 3px solid transparent;
+}
+
+.cat-option:hover {
+  background: var(--green-soft);
+}
+
+.cat-option-current {
+  background: var(--green-soft);
+}
+
+/* Rows needing review get a solid accent edge — reads as intentional, where a
+   glow would fight the ledger feel. */
+.row-needs-review td:first-child {
+  box-shadow: inset 3px 0 0 var(--rust);
+  padding-left: 8px;
+}
+
+/* ---------- per-row delete, revealed on hover ---------- */
+
+.col-actions {
+  width: 28px;
+  text-align: right;
+}
+
+.row-delete {
+  padding: 2px 4px;
+  color: var(--rust);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.ledger tbody tr:hover .row-delete,
+.row-delete:focus-visible {
+  opacity: 1;
+}
+
+.show-more {
+  margin-top: var(--s2);
+}
+
+/* ---------- sectioned insight card ---------- */
+
+.stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  padding-bottom: var(--s2);
+  margin-bottom: var(--s2);
+  border-bottom: 1px solid var(--rule);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-label {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b6f68;
+}
+
+.stat-value {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-over {
+  color: var(--rust);
+}
+
+/* Anomalies get their own banner instead of being buried mid-sentence */
+.flags {
+  list-style: none;
+  margin: 0 0 var(--s2);
+  padding: var(--s1) var(--s2);
+  border: 1px solid var(--rust);
+  border-left-width: 3px;
+  border-radius: 4px;
+  background: none;
+}
+
+.flags li {
+  font-size: 13px;
+  color: var(--rust);
+}
+
+.flags li + li {
+  margin-top: 4px;
+}
+
+.budget-bars {
+  margin-top: var(--s2);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--rule);
+}
+
+.budget-line {
+  display: grid;
+  grid-template-columns: 90px 1fr 108px;
+  align-items: center;
+  gap: var(--s1);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  padding: 3px 0;
+}
+
+.meter {
+  height: 6px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  background: var(--green);
+}
+
+.meter-fill-over {
+  background: var(--rust);
+}
+
+details.sources {
+  margin-top: var(--s2);
+  padding-top: var(--s1);
+  border-top: 1px solid var(--rule);
+}
+
+details.sources summary {
+  font-size: 12px;
+  color: #6b6f68;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+details.sources summary::marker {
+  color: var(--rule);
+}
+
+details.sources > .chips {
+  margin-top: var(--s1);
+}
+
+/* ---------- settings form ---------- */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--s1) var(--s2);
+  align-items: center;
+}
+
+.form-grid label {
+  font-size: 13px;
+}
+
+.form-grid input {
+  width: 110px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  border: 1.5px solid var(--rule);
+  border-radius: 4px;
+  padding: 6px 8px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.form-grid input:focus {
+  outline: none;
+  border-color: var(--green);
+}
+
+.subhead {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b6f68;
+  margin: var(--s3) 0 var(--s1);
+}
+
+.row-inline {
+  display: flex;
+  gap: var(--s1);
+  align-items: center;
+  margin-bottom: var(--s1);
+}
+
+.row-inline .label-text {
+  flex: 1;
+  font-size: 13px;
+}
+
+@media (max-width: 560px) {
+  main {
+    padding: var(--s4) var(--s2) 64px;
+  }
+  h1 {
+    font-size: 28px;
+  }
+  .field {
+    flex-wrap: wrap;
+  }
+  input[type='text'] {
+    flex-basis: 100%;
+  }
+}

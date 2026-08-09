@@ -1,0 +1,18 @@
+{
+  "name": "aria",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,cyan \"npm -w aria-backend run dev\" \"npm -w frontend run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "//": "ponytail: @rolldown/binding-win32-x64-msvc is pinned as a hard dep because npm 10.7 silently skips it via vite 8's optional-dependency path (npm/cli#4828). It is win32-x64 only, so a clean install on macOS/Linux will fail here. Drop this line and reinstall once on npm >= 10.9, or if vite is downgraded to 7.",
+  "dependencies": {
+    "@rolldown/binding-win32-x64-msvc": "1.2.3"
+  }
+}
